@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://projectnori.com',
+  site: 'https://www.projectnori.com',
   vite: { plugins: [tailwindcss()] },
   integrations: [sitemap()],
 });
