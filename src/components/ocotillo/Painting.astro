@@ -1,0 +1,80 @@
+---
+// Draws one desert "painting" as SVG from a seed and palette, so every artwork is original and tiny to load.
+import type { Artwork } from '../../data/ocotillo';
+interface Props { art: Artwork; class?: string; layered?: boolean; decorative?: boolean }
+const { art, class: cls, layered = false, decorative = false } = Astro.props;
+const W = 400;
+const H = art.ratio === 'landscape' ? 300 : art.ratio === 'portrait' ? 500 : 400;
+
+let s = art.seed;
+const rand = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+
+// A smooth ridge line across the canvas, closed down to the bottom edge.
+const ridge = (base: number, amp: number, points: number) => {
+  const pts = Array.from({ length: points + 1 }, (_, i) => [(i / points) * W, base + (rand() - 0.5) * amp * 2] as const);
+  let d = `M0 ${H} L${pts[0][0]} ${pts[0][1].toFixed(1)}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    d += ` Q${x0.toFixed(1)} ${y0.toFixed(1)} ${((x0 + x1) / 2).toFixed(1)} ${((y0 + y1) / 2).toFixed(1)}`;
+  }
+  return d + ` L${W} ${pts[pts.length - 1][1].toFixed(1)} L${W} ${H} Z`;
+};
+const mesa = () => {
+  const x = 40 + rand() * (W - 200), w = 110 + rand() * 80, top = H * 0.5 + rand() * H * 0.06, base = H * 0.68;
+  return `M${x} ${base} L${x + 18} ${top + 6} L${x + 26} ${top} L${x + w - 22} ${top} L${x + w - 12} ${top + 8} L${x + w + 14} ${base} Z`;
+};
+const plant = (px: number) => {
+  // An ocotillo: a fan of long thin stalks with a few blossom dots at the tips
+  const baseY = H * (0.9 + rand() * 0.06), height = H * (0.22 + rand() * 0.16);
+  const n = 5 + Math.floor(rand() * 3);
+  return Array.from({ length: n }, (_, i) => {
+    const spread = (i / (n - 1) - 0.5) * (40 + rand() * 20);
+    const tipX = px + spread, tipY = baseY - height * (0.75 + rand() * 0.25);
+    return { d: `M${px} ${baseY} Q${px + spread * 0.2} ${(baseY + tipY) / 2} ${tipX.toFixed(1)} ${tipY.toFixed(1)}`, tipX, tipY };
+  });
+};
+
+const id = `p-${art.id}`;
+const far = ridge(H * 0.62, H * 0.05, 5);
+const hasMesa = art.mesa;
+const mesaD = hasMesa ? mesa() : '';
+const mid = ridge(H * 0.74, H * 0.05, 6);
+const near = ridge(H * 0.88, H * 0.04, 4);
+const plants = Array.from({ length: art.plants ?? 0 }, () => plant(30 + rand() * (W - 60)));
+const stars = art.stars ? Array.from({ length: 40 }, () => ({ x: rand() * W, y: rand() * H * 0.5, r: 0.4 + rand() * 1.1, o: 0.3 + rand() * 0.6 })) : [];
+// Painterly texture: soft horizontal brush streaks in the sky
+const streaks = Array.from({ length: 7 }, () => ({ y: rand() * H * 0.5, w: 80 + rand() * 180, x: rand() * W, o: 0.06 + rand() * 0.08 }));
+---
+<svg class={cls} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice"
+  role={decorative ? undefined : 'img'} aria-hidden={decorative ? 'true' : undefined}
+  aria-label={decorative ? undefined : `${art.title}: a desert landscape painting`} data-layered={layered ? '' : undefined}>
+  <defs>
+    <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color={art.palette.skyTop} /><stop offset="1" stop-color={art.palette.skyBottom} />
+    </linearGradient>
+    <filter id={`${id}-grain`} x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed={art.seed} />
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0" />
+      <feComposite in2="SourceGraphic" operator="in" />
+    </filter>
+  </defs>
+  <rect width={W} height={H} fill={`url(#${id}-sky)`} />
+  {streaks.map((k) => <rect x={k.x - k.w / 2} y={k.y} width={k.w} height="3" rx="1.5" fill="#fff" opacity={k.o} />)}
+  {stars.map((st) => <circle cx={st.x} cy={st.y} r={st.r} fill="#fff" opacity={st.o} />)}
+  <g data-depth="0.2"><circle cx={art.sun.x * W} cy={art.sun.y * H} r={art.sun.r * W} fill={art.palette.sun} /></g>
+  <g data-depth="0.4">
+    <path d={far} fill={art.palette.far} />
+    {hasMesa && <path d={mesaD} fill={art.palette.far} style="filter:brightness(.88)" />}
+  </g>
+  <g data-depth="0.7"><path d={mid} fill={art.palette.mid} /></g>
+  <g data-depth="1">
+    <path d={near} fill={art.palette.near} />
+    {plants.map((stalks) => stalks.map((st) => (
+      <>
+        <path d={st.d} stroke={art.palette.plant} stroke-width="1.6" fill="none" stroke-linecap="round" />
+        <circle cx={st.tipX} cy={st.tipY} r="2.2" fill="#C2512F" />
+      </>
+    )))}
+  </g>
+  <rect width={W} height={H} fill="#000" filter={`url(#${id}-grain)`} />
+</svg>

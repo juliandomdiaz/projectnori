@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Lost on the canvas · Project Nori">
+  <section class="nf">
+    <p class="code">404</p>
+    <h1>This page wandered off the canvas.</h1>
+    <a href="/">Back to the demos →</a>
+  </section>
+</Base>
+<style>
+  .nf { padding: var(--space-24) var(--page-pad); min-height: 50vh; }
+  .code { font-family: var(--font-display); font-weight: var(--weight-black); font-size: var(--text-xl); color: var(--color-accent); margin: 0; }
+  h1 { font-size: var(--text-4xl); max-width: 16ch; margin: var(--space-2) 0 var(--space-8); }
+  a { font-weight: var(--weight-medium); }
+</style>

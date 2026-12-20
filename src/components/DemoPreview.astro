@@ -1,0 +1,121 @@
+---
+// A tiny, CSS-drawn glimpse of each demo site, in the demo's own palette. Decorative: the card link carries the name.
+import type { Demo } from '../data/demos';
+interface Props { demo: Demo }
+const { demo } = Astro.props;
+const p = demo.palette;
+---
+<div class="preview" aria-hidden="true"
+  style={`--p-bg:${p.bg};--p-ink:${p.ink};--p-accent:${p.accent};--p-soft:${p.soft}`}>
+  <div class="chrome"><span></span><span></span><span></span><i>{demo.slug}.projectnori.com</i></div>
+  <div class="screen">
+    <div class="page" data-kind={demo.slug}>
+      {demo.slug === 'ocotillo' && (
+        <>
+          <div class="o-nav"><b>Ocotillo</b><span>Work · Shop · Commission</span></div>
+          <div class="o-art">
+            <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMax slice">
+              <circle cx="140" cy="44" r="26" fill="var(--p-accent)" />
+              <path d="M0 92 Q40 64 80 84 T160 72 T200 80 V120 H0Z" fill="var(--p-soft)" />
+              <path d="M0 104 Q50 86 100 100 T200 96 V120 H0Z" fill="var(--p-ink)" opacity=".85" />
+            </svg>
+          </div>
+          <p class="o-title">Paintings of<br /><em>long light.</em></p>
+          <div class="o-row"><span>Prints from $40</span><span class="pill">Shop</span></div>
+          <div class="o-grid"><span></span><span></span><span></span></div>
+        </>
+      )}
+      {demo.slug === 'paloma' && (
+        <>
+          <div class="pc-nav"><b>paloma</b><span class="pill">Book a table</span></div>
+          <p class="pc-title">Good coffee,<br />slow mornings.</p>
+          <ul class="pc-menu">
+            <li><span>Horchata latte</span><i></i><span>5.5</span></li>
+            <li><span>Concha toast</span><i></i><span>7</span></li>
+            <li><span>Migas plate</span><i></i><span>12</span></li>
+            <li><span>Lavender cold brew</span><i></i><span>6</span></li>
+          </ul>
+          <div class="pc-hours">Open 7–3 · Tue–Sun</div>
+        </>
+      )}
+      {demo.slug === 'rally' && (
+        <>
+          <div class="r-nav"><b>RALLY</b><span>Programs · Results</span></div>
+          <p class="r-title">MOVE<br />BETTER.<br /><span>FOR LIFE.</span></p>
+          <div class="r-stats"><div><b>12</b>wk plans</div><div><b>4.9</b>rating</div><div><b>1:1</b>coaching</div></div>
+          <div class="r-cta">Book a free call</div>
+          <div class="r-bars"><span style="--h:40%"></span><span style="--h:55%"></span><span style="--h:62%"></span><span style="--h:80%"></span><span style="--h:95%"></span></div>
+        </>
+      )}
+    </div>
+  </div>
+</div>
+
+<style>
+  .preview {
+    border-radius: calc(var(--radius-lg) - 6px);
+    overflow: hidden;
+    background: var(--p-bg);
+    color: var(--p-ink);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+  }
+  .chrome {
+    display: flex; align-items: center; gap: 4px;
+    padding: 7px 10px; background: color-mix(in srgb, var(--p-bg) 88%, #fff);
+    border-bottom: 1px solid rgb(0 0 0 / 0.06);
+  }
+  .chrome span { width: 7px; height: 7px; border-radius: 50%; background: var(--p-ink); opacity: .25; }
+  .chrome i {
+    font-style: normal; font-size: 9px; margin-left: 8px;
+    font-family: var(--font-text); color: var(--p-ink);
+  }
+  .screen { height: 180px; overflow: hidden; }
+  .page {
+    padding: 14px 16px 24px; font-size: 10px; line-height: 1.3;
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+  /* Peek: on card hover/focus the mini site scrolls a little, like a real page */
+  :global(.demo-card:hover) .page,
+  :global(.demo-card:focus-visible) .page { transform: translateY(-40px); }
+
+  .pill {
+    background: var(--p-accent); color: var(--p-bg); border-radius: 99px;
+    padding: 3px 9px; font-size: 9px; font-weight: 600;
+  }
+
+  /* Ocotillo: warm gallery */
+  .o-nav, .pc-nav, .r-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .o-nav b { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 13px; }
+  .o-nav span { font-size: 8px; opacity: .7; }
+  .o-art { height: 70px; border-radius: 4px; overflow: hidden; background: #EBD9BF; }
+  .o-art svg { width: 100%; height: 100%; display: block; }
+  .o-title { font-family: Georgia, 'Times New Roman', serif; font-size: 18px; line-height: 1.05; margin: 8px 0 6px; }
+  .o-title em { color: var(--p-accent); }
+  .o-row { display: flex; justify-content: space-between; align-items: center; font-size: 9px; }
+  .o-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 10px; }
+  .o-grid span { aspect-ratio: 3/4; border-radius: 3px; background: linear-gradient(160deg, var(--p-soft), var(--p-accent)); opacity: .75; }
+  .o-grid span:nth-child(2) { background: linear-gradient(200deg, #EBD9BF, var(--p-ink)); }
+
+  /* Paloma: friendly café */
+  .pc-nav b { font-size: 15px; font-weight: 800; letter-spacing: -0.04em; }
+  .pc-title { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin: 4px 0 10px; }
+  .pc-menu { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .pc-menu li { display: flex; align-items: baseline; gap: 4px; font-size: 10px; }
+  .pc-menu i { flex: 1; border-bottom: 1px dotted currentColor; opacity: .4; }
+  .pc-hours {
+    margin-top: 12px; display: inline-block; padding: 4px 8px; border-radius: 4px;
+    background: var(--p-soft); font-size: 9px;
+  }
+
+  /* Rally: bold coach */
+  .r-nav b { font-size: 13px; font-weight: 900; letter-spacing: .08em; }
+  .r-nav span { font-size: 8px; opacity: .6; }
+  .r-title { font-size: 21px; font-weight: 900; line-height: .92; letter-spacing: -0.02em; margin: 4px 0 10px; }
+  .r-title span { color: var(--p-accent); }
+  .r-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: 8px; opacity: .85; }
+  .r-stats div { background: var(--p-soft); border-radius: 4px; padding: 5px 6px; }
+  .r-stats b { display: block; font-size: 13px; }
+  .r-cta { margin-top: 10px; background: var(--p-accent); color: #fff; text-align: center; padding: 6px; border-radius: 4px; font-weight: 700; font-size: 9px; }
+  .r-bars { display: flex; align-items: flex-end; gap: 5px; height: 44px; margin-top: 12px; }
+  .r-bars span { flex: 1; height: var(--h); background: linear-gradient(var(--p-accent), transparent); border-radius: 2px 2px 0 0; }
+</style>

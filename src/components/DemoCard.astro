@@ -1,0 +1,57 @@
+---
+import type { Demo } from '../data/demos';
+import DemoPreview from './DemoPreview.astro';
+interface Props { demo: Demo; index: number }
+const { demo, index } = Astro.props;
+---
+<a class="demo-card" href={`/demos/${demo.slug}/`} data-card
+  style={`--x:${demo.canvas.x}px;--y:${demo.canvas.y}px;--r:${demo.canvas.rotate}deg;--i:${index}`}>
+  <DemoPreview demo={demo} />
+  <span class="meta">
+    <span class="kind">{demo.kind}</span>
+    <span class="name">{demo.name}</span>
+    <span class="pitch">{demo.pitch}</span>
+  </span>
+  <span class="go" aria-hidden="true">Step inside</span>
+</a>
+
+<style>
+  .demo-card {
+    --lift: 0px;
+    display: block; width: 260px; padding: 6px 6px 14px;
+    background: var(--color-surface); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md); text-decoration: none; color: var(--color-ink);
+    transform: translate(var(--tx, 0), var(--ty, 0)) rotate(var(--r)) translateY(var(--lift));
+    transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+    animation: card-in var(--duration-slow) var(--ease-out) both;
+    animation-delay: calc(var(--i) * var(--stagger) + 120ms);
+    touch-action: manipulation;
+  }
+  .demo-card:hover, .demo-card:focus-visible {
+    --lift: -6px; --r: 0deg;
+    box-shadow: var(--shadow-lg);
+  }
+  .demo-card:active { --lift: -2px; transition-duration: var(--duration-fast); }
+  .demo-card:focus-visible { outline-offset: 6px; border-radius: var(--radius-lg); }
+
+  .meta { display: grid; gap: 2px; padding: 12px 10px 0; }
+  .kind {
+    font-size: var(--text-xs); font-weight: var(--weight-medium); text-transform: uppercase;
+    letter-spacing: .08em; color: var(--color-accent);
+  }
+  .name { font-family: var(--font-display); font-weight: var(--weight-black); font-size: var(--text-xl); line-height: var(--leading-snug); letter-spacing: var(--tracking-display); }
+  .pitch { font-size: var(--text-sm); color: var(--color-ink-muted); line-height: 1.45; }
+  .go {
+    display: inline-flex; margin: 10px 10px 0; font-size: var(--text-sm); font-weight: var(--weight-medium);
+    padding: 2px 8px; margin-left: 6px; border-radius: var(--radius-pill);
+    background: linear-gradient(var(--color-highlight), var(--color-highlight)) no-repeat left / 0% 100%;
+    transition: background-size var(--duration-base) var(--ease-out);
+  }
+  .go::after { content: "→"; margin-left: 6px; transition: transform var(--duration-base) var(--ease-out); }
+  .demo-card:hover .go, .demo-card:focus-visible .go { background-size: 100% 100%; }
+  .demo-card:hover .go::after, .demo-card:focus-visible .go::after { transform: translateX(3px); }
+
+  @keyframes card-in {
+    from { opacity: 0; transform: translate(var(--tx, 0), calc(var(--ty, 0px) + 24px)) rotate(var(--r)) scale(.96); }
+  }
+</style>

@@ -1,0 +1,84 @@
+/* projectnori.com design tokens: direction A "Playground" (locked 2026-12-18).
+   Every color, size, space, radius, shadow and timing lives here. Components use these variables only. */
+
+:root {
+  /* Color */
+  --color-canvas: #F5F3EE;      /* page / canvas background */
+  --color-surface: #FFFFFF;     /* cards, panels */
+  --color-ink: #141414;         /* main text */
+  --color-ink-muted: #5C5A55;   /* secondary text (7:1+ on canvas) */
+  --color-grid-dot: #D6D2C8;    /* dot grid */
+  --color-line: #E2DED4;        /* borders, dividers */
+  --color-accent: #2F5D3A;      /* nori green: links, focus, key actions */
+  --color-accent-ink: #FFFFFF;  /* text on accent */
+  --color-highlight: #E8FF6B;   /* hover highlight / selection (use behind ink text only) */
+  --color-focus: var(--color-accent);
+
+  /* Type families (self-hosted from Fontshare) */
+  --font-display: "Cabinet Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "General Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale: 1.25 ratio, 16px base, fluid at the top end */
+  --text-xs: 0.8rem;     /* 12.8px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.25rem;    /* 20px */
+  --text-xl: 1.563rem;   /* 25px */
+  --text-2xl: 1.953rem;  /* 31px */
+  --text-3xl: clamp(2rem, 1.5rem + 2vw, 2.441rem);
+  --text-4xl: clamp(2.4rem, 1.6rem + 3.2vw, 3.815rem);
+  --text-5xl: clamp(3rem, 1.8rem + 5vw, 5.96rem);
+
+  --leading-tight: 1.05;  /* display */
+  --leading-snug: 1.25;   /* headings */
+  --leading-body: 1.6;    /* body copy */
+  --tracking-display: -0.02em;
+  --measure: 65ch;        /* max line length for body text */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --weight-black: 800;
+
+  /* Spacing: 4px base */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-6: 1.5rem;   /* 24 */
+  --space-8: 2rem;     /* 32 */
+  --space-12: 3rem;    /* 48 */
+  --space-16: 4rem;    /* 64 */
+  --space-24: 6rem;    /* 96 */
+  --space-32: 8rem;    /* 128 */
+  --grid-dot-gap: 24px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;   /* demo preview cards */
+  --radius-pill: 999px;
+
+  /* Shadows (warm, soft) */
+  --shadow-sm: 0 1px 2px rgb(20 20 20 / 0.06);
+  --shadow-md: 0 4px 16px rgb(20 20 20 / 0.08);
+  --shadow-lg: 0 16px 40px rgb(20 20 20 / 0.12);  /* hovered / lifted card */
+
+  /* Motion */
+  --duration-fast: 150ms;   /* press, small state changes */
+  --duration-base: 250ms;   /* hover, reveal */
+  --duration-slow: 400ms;   /* card entrance, view toggle */
+  --stagger: 60ms;          /* delay between card entrances */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* magnetic hover only */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --stagger: 0ms;
+  }
+}

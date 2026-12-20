@@ -1,0 +1,26 @@
+---
+// Temporary page for each demo until it's built. Keeps links working and on-brand.
+import Base from '../../layouts/Base.astro';
+import { demos, type Demo } from '../../data/demos';
+export function getStaticPaths() {
+  return demos.filter((d) => d.status === 'building').map((demo) => ({ params: { slug: demo.slug }, props: { demo } }));
+}
+const { demo } = Astro.props as { demo: Demo };
+---
+<Base title={`${demo.name} (demo in progress) · Project Nori`} description={demo.pitch}>
+  <section class="wip" style={`--p-bg:${demo.palette.bg};--p-ink:${demo.palette.ink};--p-accent:${demo.palette.accent}`}>
+    <p class="kind">{demo.kind}</p>
+    <h1>{demo.name}</h1>
+    <p class="pitch">{demo.pitch}</p>
+    <p class="status">This demo is being built right now. Check back soon.</p>
+    <a href="/">← Back to all demos</a>
+  </section>
+</Base>
+<style>
+  .wip { margin: var(--space-8) var(--page-pad); padding: var(--space-16) var(--space-8); border-radius: var(--radius-lg); background: var(--p-bg); color: var(--p-ink); }
+  .kind { text-transform: uppercase; letter-spacing: .08em; font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--p-accent); margin: 0; }
+  h1 { font-size: var(--text-5xl); margin: var(--space-2) 0 var(--space-4); }
+  .pitch { font-size: var(--text-lg); max-width: 32ch; margin: 0 0 var(--space-8); }
+  .status { font-size: var(--text-sm); opacity: .8; }
+  a { font-weight: var(--weight-medium); }
+</style>
