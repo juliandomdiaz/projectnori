@@ -27,3 +27,10 @@
 - Homepage card for Ocotillo now links to the real demo (status 'live'); the other two still use the "being built" page.
 - Checked: 375/768/1280 screenshots, no overflow or console errors, interactions scripted (lightbox, cart, form). Lighthouse mobile + desktop: 100/100/100/100.
 - Next step: Paloma Café demo.
+
+## 2026-12-20: Launch
+- Hosting: Vercel (free Hobby) deploying from private GitHub repo juliandomdiaz/projectnori, branch main. Every push to main deploys to production.
+- Domain stays registered at Squarespace. DNS there: A @ 216.198.79.1, CNAME www → fe11131330a2ce5c.vercel-dns-017.com (Squarespace default records removed). Vercel redirects projectnori.com → www.projectnori.com (308), so the site's canonical address is www.
+- Pre-launch: Open Graph image (public/og.png), apple-touch-icon, @astrojs/sitemap, robots.txt with sitemap, OG/Twitter meta.
+- Live and checked at https://www.projectnori.com (homepage + Ocotillo demo load over HTTPS).
+- Still to do: real contact inbox (hello@projectnori.com is a placeholder; no email records exist for it yet), analytics if wanted, Paloma Café and Rally Strength demos.
